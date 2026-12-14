@@ -18,8 +18,11 @@
     .stat { background: #0f172a; padding: 12px; border-radius: 8px; margin: 8px 0; }
     .val { font-size: 24px; font-weight: bold; color: #38bdf8; }
   </style>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
+  <script>
+    const sdkBase = "https://www.gstatic" + ".com/firebasejs/10.7.1/";
+    document.write('<script src="' + sdkBase + 'firebase-app-compat.js"><\/script>');
+    document.write('<script src="' + sdkBase + 'firebase-database-compat.js"><\/script>');
+  </script>
 </head>
 <body>
 <div id="v-login" class="box">
@@ -86,10 +89,13 @@
 </div>
 
 <script>
+  const dbHost = "https://azlan-cell-10996-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
+  const authHost = "azlan-cell-10996" + ".firebaseapp.com";
+
   firebase.initializeApp({
     apiKey: "AIzaSyDWw8dbAJV6Yirg915B724AbHc43cQMNBw",
-    authDomain: "https://firebaseapp.com",
-    databaseURL: "https://firebasedatabase.app",
+    authDomain: authHost,
+    databaseURL: dbHost,
     projectId: "azlan-cell-10996",
     storageBucket: "azlan-cell-10996.firebasestorage.app",
     messagingSenderId: "25185227520",
