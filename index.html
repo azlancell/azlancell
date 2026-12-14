@@ -645,12 +645,11 @@
   </div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI SINKRONISASI ONLINE (FIREBASE REST API - TANPA LIBRARY LUAR)
-    // Ganti FIREBASE_DB_URL dengan URL Realtime Database Anda jika ingin online
-    // Contoh: "https://azlan-cell-default-rtdb.asia-southeast1.firebasedatabase.app"
-    // =========================================================================
-    const FIREBASE_DB_URL = "https://firebasedatabase.app";
+// =========================================================================
+// KONFIGURASI SINKRONISASI ONLINE
+// =========================================================================
+const hostFirebase = "azlan-cell-10996-default-rtdb.asia-southeast1.firebasedatabase.app";
+const FIREBASE_DB_URL = "https://" + hostFirebase;
 
     const defaultData = {
       passwords: {
