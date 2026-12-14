@@ -18,6 +18,8 @@
     .stat { background: #0f172a; padding: 12px; border-radius: 8px; margin: 8px 0; }
     .val { font-size: 24px; font-weight: bold; color: #38bdf8; }
   </style>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
 </head>
 <body>
 <div id="v-login" class="box">
@@ -83,20 +85,17 @@
   </div>
 </div>
 
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getDatabase, ref, onValue, set } from "https://gstatic.com";
-
-  const app = initializeApp({
+<script>
+  firebase.initializeApp({
     apiKey: "AIzaSyDWw8dbAJV6Yirg915B724AbHc43cQMNBw",
     authDomain: "https://firebaseapp.com",
-    databaseURL: "https://azlan-cell-10996-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://firebasedatabase.app",
     projectId: "azlan-cell-10996",
     storageBucket: "azlan-cell-10996.firebasestorage.app",
     messagingSenderId: "25185227520",
     appId: "1:25185227520:web:b8fa80c361e5eb274259e5"
   });
-  const db = getDatabase(app);
+  const db = firebase.database();
 
   let user = null;
   let data = {
@@ -105,9 +104,9 @@
   };
   const rp = (n) => Number(n || 0).toLocaleString("id-ID");
 
-  onValue(ref(db, "azlanCell"), (snap) => {
+  db.ref("azlanCell").on("value", (snap) => {
     const v = snap.val();
-    if (!v) set(ref(db, "azlanCell"), data);
+    if (!v) db.ref("azlanCell").set(data);
     else data = {
       penjualan: { cell1: v.penjualan?.cell1 || { fisik: 0, virtual: 0 }, cell2: v.penjualan?.cell2 || { fisik: 0, virtual: 0 } },
       users: v.users || { owner: "1234", crew1: "1234", crew2: "1234" }
@@ -130,7 +129,7 @@
     }
   }
 
-  window.login = () => {
+  function login() {
     const u = document.getElementById("u").value.trim().toLowerCase();
     const p = document.getElementById("p").value.trim();
     if (data.users[u] && data.users[u] === p) {
@@ -143,48 +142,48 @@
       }
       render();
     } else alert("Username atau password salah!");
-  };
+  }
 
-  window.logout = () => {
+  function logout() {
     user = null;
     document.getElementById("v-kasir").classList.add("hide");
     document.getElementById("v-owner").classList.add("hide");
     document.getElementById("v-login").classList.remove("hide");
-  };
+  }
 
-  window.tambah = (j) => {
+  function tambah(j) {
     const c = user === "crew1" ? "cell1" : "cell2";
     const el = document.getElementById("in-" + j);
     const nom = Number(el.value);
     if (nom > 0) {
-      set(ref(db, `azlanCell/penjualan/${c}/${j}`), (data.penjualan[c][j] || 0) + nom);
+      db.ref(`azlanCell/penjualan/${c}/${j}`).set((data.penjualan[c][j] || 0) + nom);
       el.value = "";
     }
-  };
+  }
 
-  window.kurang = () => {
+  function kurang() {
     const c = document.getElementById("kr-konter").value;
     const j = document.getElementById("kr-jenis").value;
     const nom = Number(document.getElementById("kr-nom").value);
     if (nom > 0) {
-      set(ref(db, `azlanCell/penjualan/${c}/${j}`), Math.max(0, (data.penjualan[c][j] || 0) - nom));
+      db.ref(`azlanCell/penjualan/${c}/${j}`).set(Math.max(0, (data.penjualan[c][j] || 0) - nom));
       document.getElementById("kr-nom").value = "";
       alert("Berhasil dikurangi!");
     }
-  };
+  }
 
-  window.resetData = () => {
+  function resetData() {
     if (!confirm("Reset penjualan?")) return;
     const t = document.getElementById("rs-target").value;
-    if (t === "all") set(ref(db, "azlanCell/penjualan"), { cell1: { fisik: 0, virtual: 0 }, cell2: { fisik: 0, virtual: 0 } });
-    else set(ref(db, `azlanCell/penjualan/${t}`), { fisik: 0, virtual: 0 });
-  };
+    if (t === "all") db.ref("azlanCell/penjualan").set({ cell1: { fisik: 0, virtual: 0 }, cell2: { fisik: 0, virtual: 0 } });
+    else db.ref(`azlanCell/penjualan/${t}`).set({ fisik: 0, virtual: 0 });
+  }
 
-  window.ubahPass = () => {
+  function ubahPass() {
     const a = document.getElementById("pw-akun").value;
     const b = document.getElementById("pw-baru").value.trim();
-    if (b) { set(ref(db, `azlanCell/users/${a}`), b); document.getElementById("pw-baru").value = ""; alert("Password diganti!"); }
-  };
+    if (b) { db.ref(`azlanCell/users/${a}`).set(b); document.getElementById("pw-baru").value = ""; alert("Password diganti!"); }
+  }
 </script>
 </body>
 </html>
